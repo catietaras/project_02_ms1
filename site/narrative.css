@@ -1,0 +1,284 @@
+/* Story layout and typography shared by the timeline and plot date guide. */
+body { background: #fff; }
+
+.story-chronology {
+  --chronology-axis: max(0.6rem, calc((100vw - 1140px) / 2));
+  --chronology-inset: max(2.5rem, calc((100vw - 1100px) / 2));
+  --chronology-neutral: #41474f;
+  --widow-track-gap: 9px;
+  --widow-date-inset: 3.5rem;
+  --widow-marker-size: 0.55rem;
+  --timeline-anchor-offset: calc(var(--widow-key-height, 2.5rem) + 0.75rem);
+  --chronology-year-width: clamp(4rem, 10vw, 6.75rem);
+  --chronology-column-gap: clamp(0.6rem, 2.8vw, 1.75rem);
+  --chronology-copy-inset: calc(var(--widow-date-inset) + var(--chronology-year-width) + var(--chronology-column-gap));
+  position: relative;
+}
+.story-chronology [data-widow-thread="esther"] { --widow-track: 1; --widow-color: #72518a; }
+.story-chronology [data-widow-thread="rebecca"] { --widow-track: 2; --widow-color: #325a9a; }
+.story-chronology [data-widow-thread="chloe"] { --widow-track: 3; --widow-color: #0e6d61; }
+.story-chronology [data-widow-thread="catharine"] { --widow-track: 4; --widow-color: #4e681e; }
+.story-chronology [data-widow-thread="dinah"] { --widow-track: 5; --widow-color: #806000; }
+.story-chronology [data-widow-thread="mary"] { --widow-track: 6; --widow-color: #41464d; }
+.story-chronology [data-widow-thread="pamela"] { --widow-track: 7; --widow-color: #a12b70; }
+.story-chronology [data-widow-thread] {
+  --widow-track-position: calc(var(--chronology-axis) + var(--widow-track) * var(--widow-track-gap));
+}
+@media (max-width: 900px) {
+  .story-chronology {
+    --chronology-inset: 1.25rem;
+    --widow-track-gap: 5.5px;
+    --widow-date-inset: 2.5rem;
+    --widow-marker-size: 0.4rem;
+  }
+}
+.story-chronology .chronology-beat { margin-inline-start: var(--widow-date-inset); }
+.chronology-beat {
+  display: grid;
+  grid-template-columns: var(--chronology-year-width) minmax(0, 1fr);
+  gap: var(--chronology-column-gap);
+  align-items: start;
+}
+.chronology-year {
+  position: relative;
+  display: block;
+  color: var(--chronology-neutral);
+  font: 550 clamp(1.5rem, 4.2vw, 3.3rem)/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+}
+.chronology-beat[data-widow-thread] .chronology-year::before,
+.widow-thread-start::before {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: 0.5em;
+  inset-inline-start: calc(var(--widow-track-position) - var(--chronology-inset) - var(--widow-date-inset) + 1px);
+  box-sizing: border-box;
+  width: var(--widow-marker-size);
+  height: var(--widow-marker-size);
+  border: 1px solid var(--white);
+  border-radius: 50%;
+  background: var(--widow-color);
+  transform: translate(-50%, -50%);
+  content: "";
+}
+.widow-thread-start {
+  position: relative;
+  --start-dot-inline: calc(var(--widow-track-position) - var(--chronology-inset) - var(--chronology-copy-inset) + 1px);
+  --start-dot-block: 0.65em;
+}
+.widow-thread-start::before {
+  inset-block-start: var(--start-dot-block);
+  inset-inline-start: var(--start-dot-inline);
+}
+
+/* Keep the story palette local to its sections. */
+#main > .section {
+  --ink: #252424;
+  --muted-ink: #575354;
+  --paper: #faf9f8;
+  --paper-deep: #f2f1f0;
+  --white: #fff;
+  --rule: #b9b2b1;
+  --line: #d9d4d3;
+  --red-dark: #743331;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.story-masthead {
+  text-align: left;
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(0.9rem, 2.5vw, 1.65rem);
+}
+.story-opening {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+}
+.story-opening h1 {
+  max-width: 23ch;
+  margin: 0;
+  font-size: clamp(2.6rem, 6.2vw, 5.25rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.99;
+  text-wrap: balance;
+}
+.chronology-beat[hidden] {
+  display: none;
+}
+.story-prologue { padding-block: clamp(0.9rem, 2.7vw, 1.8rem); }
+.story-opening-lead .chronology-beat > div { max-width: 43rem; }
+.story-masthead .story-title-question {
+  max-width: 55ch;
+  margin: clamp(0.8rem, 2vw, 1.4rem) 0 0;
+  color: var(--muted-ink);
+  font: 450 clamp(1rem, 2.1vw, 1.4rem)/1.4 var(--sans);
+}
+.story-measure-guide {
+  --date-dot-radius: 0.275rem;
+  width: min(37rem, 100%);
+  margin: clamp(1rem, 2.5vw, 1.6rem) 0 0;
+  padding: 0;
+  border: 0;
+  text-align: start;
+}
+.story-measure-guide .claim-date-milestones { margin-bottom: 0.65rem; }
+.story-measure-guide .claim-date-milestones::before {
+  inset-block-start: var(--date-dot-radius);
+  inset-inline: var(--date-dot-radius) calc(100% / 3 - var(--date-dot-radius));
+}
+.story-measure-guide .claim-date-milestones li { padding-inline: 0 0.55rem; }
+.story-measure-guide .claim-date-milestones li::before {
+  box-sizing: border-box;
+  width: calc(2 * var(--date-dot-radius));
+  height: calc(2 * var(--date-dot-radius));
+  margin: 0 0 0.28rem;
+  background: var(--chronology-neutral);
+}
+.story-measure-guide .claim-date-milestones strong { font-size: 0.85rem; }
+.chronology-beat[id],
+#periods { scroll-margin-top: var(--timeline-anchor-offset); }
+html:has(.chronology-beat:target) {
+  scroll-behavior: auto;
+}
+.story-opening-lead p,
+.story-conclusion > .seven-timeline-subtitle {
+  margin: 0;
+  color: var(--muted-ink);
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+}
+.story-opening-lead p + p,
+.story-conclusion > .seven-timeline-subtitle { margin-top: 0.55rem; }
+.period-section {
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+.story-chronology #periods { padding-block-start: clamp(0.65rem, 1.7vw, 1.1rem); }
+.chronology-analysis-note {
+  padding-block: 0.65rem;
+  border-top: 1px solid var(--line);
+}
+.chronology-analysis-note p {
+  grid-column: 2;
+  max-width: 43rem;
+  margin: 0;
+  color: var(--muted-ink);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.chronology-analysis-note strong { color: var(--ink); }
+.scroll-chapter {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+}
+.law-scroll .chronology-beat > div { max-width: 43rem; }
+.law-scroll .chronology-beat[id] { scroll-margin-top: var(--timeline-anchor-offset); }
+.law-scroll .scroll-step.chronology-beat { padding-inline-start: 0; border-inline-start: 0; }
+.law-scroll .law-rule { margin-bottom: 0.65rem; }
+.scroll-step {
+  padding: 0.8rem 0.8rem 0.8rem clamp(0.85rem, 2.5vw, 1.5rem);
+  border-inline-start: 2px solid var(--rule);
+  background: var(--white);
+}
+.scroll-step h3 {
+  margin: 0 0 0.5rem;
+  font: 600 clamp(1.3rem, 2.8vw, 2rem)/1.12 var(--serif);
+}
+.scroll-step p { margin: 0; }
+.scroll-step a { color: var(--red-dark); }
+
+.chronology-landmark > div { max-width: 43rem; }
+.chronology-landmark p { margin: 0.45rem 0 0.65rem; }
+.chronology-landmark a { color: var(--red-dark); text-underline-offset: 0.15em; }
+.chronology-law-header {
+  padding-block: clamp(0.95rem, 2vw, 1.4rem);
+  border-top: 2px solid var(--rule);
+}
+.chronology-law-header > div > :is(h2, h3) {
+  margin: 0 0 0.5rem;
+  color: var(--chronology-neutral);
+  font: 600 clamp(1.5rem, 3vw, 2.2rem)/1.12 var(--serif);
+}
+.chronology-law-header p + p { margin-top: 0.65rem; }
+.chronology-story-date {
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.chronology-story-date .chronology-year {
+  font-size: clamp(1rem, 2vw, 1.45rem);
+  line-height: 1.35;
+}
+.chronology-story-date > div { max-width: 43rem; }
+.chronology-story-date > div > :is(h3, h4) {
+  margin: 0;
+  font: 600 clamp(1.15rem, 2.25vw, 1.6rem)/1.2 var(--serif);
+}
+.story-date-label {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--muted-ink);
+  font: 650 0.8rem/1.2 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.chronology-story-date p { margin: 0.35rem 0 0; }
+.chronology-story-date a { color: var(--red-dark); }
+.chronology-context > div a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+.chronology-context {
+  padding-block: 0.55rem;
+  color: var(--muted-ink);
+}
+.chronology-context > div > :is(h3, h4) {
+  font: 600 clamp(0.95rem, 1.6vw, 1.15rem)/1.3 var(--serif);
+}
+.chronology-context > div > p {
+  font-size: clamp(0.875rem, 1.25vw, 0.975rem);
+  line-height: 1.5;
+}
+.chronology-wait {
+  padding-block: clamp(0.9rem, 1.6vw, 1.15rem);
+  border-top: 2px solid var(--rule);
+}
+.chronology-support {
+  margin-block-start: 0.28rem;
+  color: var(--muted-ink);
+}
+.chronology-support > summary {
+  width: fit-content;
+  cursor: pointer;
+  font: 600 0.85rem/1.4 var(--sans);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.15em;
+}
+.chronology-support > p {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.chronology-wait-comparison {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem clamp(1rem, 3vw, 2rem);
+  margin: 0.75rem 0;
+}
+.chronology-wait-comparison dt {
+  color: var(--muted-ink);
+  font: 600 0.85rem/1.4 var(--sans);
+}
+.chronology-wait-comparison dd {
+  margin: 0.1rem 0 0;
+  color: var(--red-dark);
+  font: 600 clamp(1.35rem, 3.25vw, 2.15rem)/1.1 var(--serif);
+}
+.chronology-ending { scroll-margin-top: var(--timeline-anchor-offset); }
+
+.chronology-close {
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+  padding-inline: var(--chronology-inset);
+}
+
+@media (max-width: 680px) {
+  .story-opening h1 { max-width: 19ch; }
+}
